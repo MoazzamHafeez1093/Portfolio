@@ -106,8 +106,8 @@ const Contact = () => {
               Let's Connect
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Have a project in mind or want to collaborate? I'd love to hear from you. 
-              Let's create something amazing together!
+              Open to Cloud, DevOps, and DevSecOps roles — graduating June 2026. 
+              Whether it's a job opportunity, collaboration, or just a cloud architecture discussion, reach out.
             </p>
           </div>
 
