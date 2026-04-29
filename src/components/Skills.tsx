@@ -1,193 +1,165 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import { Shield, BarChart2, Terminal, Layers, Brain } from "lucide-react";
 import {
-  Cloud,
-  GitBranch,
-  Shield,
-  BarChart2,
-  Server,
-  Brain,
-  Terminal,
-  Layers,
-} from "lucide-react";
+  AwsIcon, KubernetesIcon, TerraformIcon, DockerIcon,
+  JenkinsIcon, ArgoCDIcon, GithubActionsIcon, PrometheusIcon,
+  GrafanaIcon, AnsibleIcon, SonarQubeIcon
+} from "@/components/TechIcons";
+
+// AWS services as colored badges only (no separate icons needed)
+const awsServices = [
+  "EC2", "EKS", "Lambda", "API Gateway", "SQS FIFO", "SNS",
+  "DynamoDB", "IAM", "CloudWatch", "S3", "VPC", "EBS"
+];
 
 const skillCategories = [
   {
-    icon: Cloud,
-    title: "Cloud Platforms",
-    color: "text-sky-400",
-    bg: "bg-sky-400/10",
-    skills: [
-      "AWS EC2", "AWS EKS", "AWS Lambda", "API Gateway",
-      "SQS FIFO", "SNS", "DynamoDB", "IAM",
-      "CloudWatch", "S3", "VPC", "Azure AKS", "Azure App Service",
-    ],
+    CustomIcon: AwsIcon,
+    title: "AWS Cloud",
+    accentClass: "text-orange-400",
+    bg: "bg-orange-400/10",
+    borderHover: "hover:border-orange-400/40",
+    featured: true,
+    badges: awsServices.map(s => ({ label: s })),
   },
   {
-    icon: GitBranch,
+    icons: [{ Icon: JenkinsIcon, label: "Jenkins" }, { Icon: GithubActionsIcon, label: "GitHub Actions" }, { Icon: ArgoCDIcon, label: "ArgoCD" }, { Icon: DockerIcon, label: "Docker" }, { Icon: KubernetesIcon, label: "Kubernetes" }],
     title: "DevOps & CI/CD",
-    color: "text-violet-400",
+    accentClass: "text-violet-400",
     bg: "bg-violet-400/10",
-    skills: [
-      "Jenkins", "GitHub Actions", "ArgoCD", "GitOps",
-      "Docker", "Kubernetes", "Docker Compose",
-    ],
+    borderHover: "hover:border-violet-400/40",
+    extraBadges: ["GitOps", "Docker Compose", "Zero-downtime Deploys"],
   },
   {
-    icon: Layers,
+    icons: [{ Icon: TerraformIcon, label: "Terraform" }, { Icon: AnsibleIcon, label: "Ansible" }],
     title: "Infrastructure as Code",
-    color: "text-emerald-400",
+    accentClass: "text-emerald-400",
     bg: "bg-emerald-400/10",
-    skills: [
-      "Terraform", "Ansible",
-      "VPC Provisioning", "IAM as Code",
-      "EC2 Hardening", "Automated Cluster Setup",
-    ],
+    borderHover: "hover:border-emerald-400/40",
+    extraBadges: ["VPC Provisioning", "IAM as Code", "EC2 Hardening", "Cluster Automation"],
   },
   {
-    icon: Shield,
+    icons: [{ Icon: SonarQubeIcon, label: "SonarQube" }],
     title: "Security / DevSecOps",
-    color: "text-red-400",
+    accentClass: "text-red-400",
     bg: "bg-red-400/10",
-    skills: [
-      "SonarQube", "OWASP Dependency-Check",
-      "Trivy", "Least-Privilege IAM",
-      "SSH Hardening", "fail2ban",
-      "Non-root Containers", "EBS Encryption",
-    ],
+    borderHover: "hover:border-red-400/40",
+    IconFallback: Shield,
+    extraBadges: ["OWASP Dep-Check", "Trivy", "Least-Privilege IAM", "SSH Hardening", "fail2ban", "Non-root Containers", "EBS Encryption"],
   },
   {
-    icon: BarChart2,
+    icons: [{ Icon: PrometheusIcon, label: "Prometheus" }, { Icon: GrafanaIcon, label: "Grafana" }],
     title: "Monitoring & Observability",
-    color: "text-amber-400",
+    accentClass: "text-amber-400",
     bg: "bg-amber-400/10",
-    skills: [
-      "Prometheus", "Grafana", "CloudWatch",
-      "Node Exporter", "Custom Metrics",
-      "Real-time Alerting",
-    ],
+    borderHover: "hover:border-amber-400/40",
+    extraBadges: ["CloudWatch", "Node Exporter", "Custom Metrics", "Real-time Alerting"],
   },
   {
-    icon: Brain,
+    IconFallback: Brain,
     title: "MLOps",
-    color: "text-pink-400",
+    accentClass: "text-pink-400",
     bg: "bg-pink-400/10",
-    skills: [
-      "MLflow", "Apache Airflow", "DVC",
-      "Experiment Tracking", "Model Versioning",
-      "Data Scheduling",
-    ],
+    borderHover: "hover:border-pink-400/40",
+    extraBadges: ["MLflow", "Apache Airflow", "DVC", "Experiment Tracking", "Model Versioning"],
   },
   {
-    icon: Server,
+    IconFallback: Layers,
     title: "Container Orchestration",
-    color: "text-cyan-400",
+    accentClass: "text-cyan-400",
     bg: "bg-cyan-400/10",
-    skills: [
-      "Kubernetes", "AWS EKS", "Azure AKS",
-      "ArgoCD", "Rolling Updates",
-      "Zero-downtime Deploys", "Resource Allocation",
-    ],
+    borderHover: "hover:border-cyan-400/40",
+    extraBadges: ["AWS EKS", "Kubernetes", "ArgoCD", "Rolling Updates", "Resource Allocation"],
   },
   {
-    icon: Terminal,
+    IconFallback: Terminal,
     title: "Scripting & Programming",
-    color: "text-green-400",
+    accentClass: "text-green-400",
     bg: "bg-green-400/10",
-    skills: [
-      "Python", "Bash", "YAML", "Linux",
-      "JavaScript", "TypeScript",
-    ],
+    borderHover: "hover:border-green-400/40",
+    extraBadges: ["Python", "Bash", "YAML", "Linux", "JavaScript", "TypeScript"],
   },
 ];
 
-const container = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
-};
+const containerV = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.08 } } };
+const itemV = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 60 } } };
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 60 } },
-};
+const Skills = () => (
+  <section id="skills" className="py-24 bg-gradient-to-b from-card to-background">
+    <div className="container mx-auto px-4">
+      <div className="max-w-6xl mx-auto">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-16">
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent">Technical Skills</h2>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Hands-on with the full Cloud &amp; DevOps stack — with <strong className="text-orange-400">AWS</strong> at the core.
+          </p>
+        </motion.div>
 
-const Skills = () => {
-  return (
-    <section id="skills" className="py-24 bg-gradient-to-b from-card to-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent">
-              Technical Skills
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Hands-on with the full Cloud &amp; DevOps stack — provisioning, securing, deploying, and monitoring
-              production-grade infrastructure.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
-          >
-            {skillCategories.map((category, index) => {
-              const Icon = category.icon;
-              return (
-                <motion.div key={index} variants={item}>
-                  <Card className="h-full p-5 glow-card border-border/40 bg-card/40 backdrop-blur-sm group hover:border-primary/40 transition-all duration-300">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className={`p-2 rounded-lg ${category.bg} shrink-0`}>
-                        <Icon className={`h-5 w-5 ${category.color}`} />
-                      </div>
-                      <h3 className="font-semibold text-sm leading-tight">{category.title}</h3>
+        <motion.div variants={containerV} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          {skillCategories.map((cat, i) => {
+            const allBadges = [
+              ...(cat.icons?.map(ic => ic.label) ?? []),
+              ...(cat.extraBadges ?? []),
+              ...(cat.badges?.map(b => b.label) ?? []),
+            ];
+            const FirstIcon = cat.icons?.[0]?.Icon ?? null;
+            const FallbackIcon = cat.IconFallback ?? null;
+            return (
+              <motion.div key={i} variants={itemV} className={cat.featured ? "md:col-span-2 xl:col-span-2" : ""}>
+                <Card className={`h-full p-5 border-border/40 bg-card/40 backdrop-blur-sm glow-card transition-all duration-300 ${cat.borderHover}`}>
+                  {/* Header row */}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className={`p-2 rounded-lg ${cat.bg} shrink-0`}>
+                      {cat.CustomIcon
+                        ? <cat.CustomIcon className="h-5 w-5" />
+                        : FirstIcon
+                          ? <FirstIcon className="h-5 w-5" />
+                          : FallbackIcon
+                            ? <FallbackIcon className={`h-5 w-5 ${cat.accentClass}`} />
+                            : null
+                      }
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {category.skills.map((skill, skillIndex) => (
-                        <Badge
-                          key={skillIndex}
-                          variant="secondary"
-                          className="text-xs bg-background/50 border border-border/40 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 cursor-default"
-                        >
-                          {skill}
-                        </Badge>
+                    <h3 className={`font-semibold text-sm leading-tight ${cat.featured ? cat.accentClass : ""}`}>{cat.title}</h3>
+                  </div>
+
+                  {/* Inline icons for multi-icon cats */}
+                  {cat.icons && cat.icons.length > 1 && (
+                    <div className="flex gap-2 mb-3 flex-wrap">
+                      {cat.icons.map(({ Icon, label }) => (
+                        <div key={label} className="flex items-center gap-1 text-xs text-muted-foreground">
+                          <Icon className="h-4 w-4" />
+                          <span>{label}</span>
+                        </div>
                       ))}
                     </div>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                  )}
 
-          {/* Currently learning strip */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-center mt-12"
-          >
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-500/30 bg-amber-500/5 text-sm text-amber-400">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
-              </span>
-              Currently preparing for: <strong className="ml-1">AWS Solutions Architect Associate (SAA-C03)</strong>
-            </div>
-          </motion.div>
-        </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {allBadges.map((skill) => (
+                      <Badge key={skill} variant="secondary" className="text-xs bg-background/50 border border-border/40 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 cursor-default">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+
+        {/* AWS SAA in progress */}
+        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.5, duration: 0.8 }} className="text-center mt-12">
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-orange-500/30 bg-orange-500/5 text-sm">
+            <AwsIcon className="w-5 h-5" />
+            <span className="text-orange-400">Currently preparing for:</span>
+            <strong className="text-foreground ml-0.5">AWS Solutions Architect Associate (SAA-C03)</strong>
+          </div>
+        </motion.div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Skills;
