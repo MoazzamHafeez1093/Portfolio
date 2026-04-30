@@ -128,7 +128,7 @@ const Skills = () => (
                   {cat.icons && cat.icons.length > 1 && (
                     <div className="flex gap-2 mb-3 flex-wrap">
                       {cat.icons.map(({ Icon, label }) => (
-                        <div key={label} className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <div key={label} className="flex items-center gap-1 text-xs text-muted-foreground/80">
                           <Icon className="h-4 w-4" />
                           <span>{label}</span>
                         </div>
@@ -138,7 +138,7 @@ const Skills = () => (
 
                   <div className="flex flex-wrap gap-1.5">
                     {allBadges.map((skill) => (
-                      <Badge key={skill} variant="secondary" className="text-xs bg-background/50 border border-border/40 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 cursor-default">
+                      <Badge key={skill} variant="secondary" className="text-xs bg-muted/60 text-foreground border border-border/60 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 cursor-default">
                         {skill}
                       </Badge>
                     ))}
