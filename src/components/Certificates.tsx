@@ -1,12 +1,26 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Award, Calendar, Clock, CheckCircle2, Sparkles } from "lucide-react";
+import { ExternalLink, Award, Calendar, Clock, CheckCircle2, Sparkles, ShieldCheck, Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { AwsIcon } from "@/components/TechIcons";
 
 /* ─── DATA ─── */
+const awsCcpCert = {
+  title: "AWS Certified Cloud Practitioner (CLF-C02)",
+  issuer: "Amazon Web Services",
+  date: "Jul 18, 2026",
+  credentialId: "5000676d61d440e090cd3193c8a2e7d7",
+  description: "Industry-recognised AWS certification validating expertise in core cloud concepts, AWS architecture, security, pricing models, and the global AWS service ecosystem. Earned via the official CLF-C02 exam — a globally recognised benchmark credential for cloud professionals.",
+  skills: ["Cloud Concepts", "AWS Core Services", "Security & Compliance", "Billing & Pricing", "Cloud Architecture", "IAM", "EC2", "S3", "VPC", "CLF-C02"],
+  imageUrl: "/aws-certified-cloud-practitioner.png",
+  verifyUrl: "https://cp.certmetrics.com/amazon/en/public/verify/credential/5000676d61d440e090cd3193c8a2e7d7",
+  featured: true,
+  isNew: true,
+  status: "completed",
+};
+
 const categories = [
   {
     id: "aws",
@@ -17,18 +31,6 @@ const categories = [
     activeBg: "bg-orange-500/15 border-orange-500/50 text-orange-300",
     inactiveBg: "border-border/40 text-muted-foreground hover:border-orange-500/30",
     certs: [
-      {
-        title: "AWS Certified Cloud Practitioner (CLF-C02)",
-        issuer: "Amazon Web Services",
-        date: "Jul 18, 2026",
-        description: "Industry-recognised AWS certification validating expertise in core cloud concepts, AWS architecture, security, pricing models, and the global AWS service ecosystem. Earned via the official CLF-C02 exam — a benchmark credential for cloud professionals.",
-        skills: ["Cloud Concepts", "AWS Core Services", "Security & Compliance", "Billing & Pricing", "Cloud Architecture", "IAM", "EC2", "S3", "VPC", "CLF-C02"],
-        imageUrl: "/aws-certified-cloud-practitioner.png",
-        verifyUrl: "https://cp.certmetrics.com/amazon/en/public/verify/credential",
-        featured: true,
-        isNew: true,
-        status: "completed",
-      },
       {
         title: "AWS Academy Graduate: Cloud Foundations",
         issuer: "Amazon Web Services · AWS Academy",
@@ -183,10 +185,134 @@ const categories = [
   },
 ];
 
-/* ─── CARD COMPONENT ─── */
-const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][0]; accentActive: string }) => {
+/* ─── CCP HERO CARD ─── */
+const CcpHeroCard = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(awsCcpCert.credentialId);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="mb-10"
+    >
+      {/* Outer glow wrapper */}
+      <div className="relative mx-auto max-w-3xl">
+        {/* Ambient glow */}
+        <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-orange-500/30 via-amber-400/20 to-orange-500/30 blur-xl opacity-70 animate-pulse" />
+
+        <Card className="relative overflow-hidden border-orange-400/50 bg-gradient-to-br from-card/60 via-orange-500/5 to-amber-500/8 backdrop-blur-md ring-2 ring-orange-400/40 shadow-[0_0_40px_rgba(251,146,60,0.15)]">
+          {/* NEW ribbon top-right */}
+          <div className="absolute top-0 right-0 z-20">
+            <div className="bg-gradient-to-l from-orange-500 to-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl flex items-center gap-1.5 shadow-lg">
+              <Sparkles className="h-3 w-3" />
+              NEWLY CERTIFIED
+            </div>
+          </div>
+
+          <div className="flex flex-col md:flex-row">
+            {/* Left — image panel (compact height so badge shows fully) */}
+            <div className="md:w-56 shrink-0 relative overflow-hidden">
+              <div className="h-48 md:h-full relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card/30 z-10 md:block hidden" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card/60 via-transparent to-transparent z-10 md:hidden" />
+                <img
+                  src={awsCcpCert.imageUrl}
+                  alt="AWS Certified Cloud Practitioner"
+                  className="w-full h-full object-contain object-center p-4 transition-transform duration-700 hover:scale-105"
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                />
+              </div>
+            </div>
+
+            {/* Right — content */}
+            <div className="flex-1 p-6 md:p-8 flex flex-col justify-between">
+              {/* Header */}
+              <div>
+                <div className="flex items-center gap-2 mb-3 flex-wrap">
+                  <AwsIcon className="w-6 h-6 shrink-0" />
+                  <Badge className="bg-orange-500/25 text-orange-200 border border-orange-400/50 text-xs font-bold">CLF-C02</Badge>
+                  <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs flex items-center gap-1">
+                    <CheckCircle2 className="h-3 w-3" /> Verified
+                  </Badge>
+                </div>
+
+                <h3 className="text-xl md:text-2xl font-bold text-foreground mb-1 leading-tight">
+                  AWS Certified Cloud Practitioner
+                </h3>
+                <p className="text-orange-400 font-medium text-sm mb-4">Amazon Web Services</p>
+
+                <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                  {awsCcpCert.description}
+                </p>
+
+                {/* Skills */}
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {awsCcpCert.skills.map((skill) => (
+                    <Badge key={skill} variant="outline" className="text-xs bg-orange-500/8 border-orange-500/25 text-orange-300/80 hover:bg-orange-500/15">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              {/* Footer row — dates, credential ID, verify link */}
+              <div className="border-t border-orange-500/20 pt-4 space-y-3">
+                {/* Issue date */}
+                <div className="flex items-center gap-4 flex-wrap text-sm">
+                  <div className="flex items-center gap-1.5 text-muted-foreground">
+                    <Calendar className="h-3.5 w-3.5 text-orange-400" />
+                    <span>Issued: <strong className="text-foreground">Jul 18, 2026</strong></span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-muted-foreground">
+                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>Status: <strong className="text-emerald-400">Active</strong></span>
+                  </div>
+                </div>
+
+                {/* Credential ID */}
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-xs text-muted-foreground">Credential ID:</span>
+                  <div className="flex items-center gap-1.5 bg-muted/40 border border-border/60 rounded-md px-2.5 py-1">
+                    <code className="text-xs text-orange-300 font-mono tracking-wide">{awsCcpCert.credentialId}</code>
+                    <button
+                      onClick={handleCopy}
+                      className="text-muted-foreground hover:text-orange-400 transition-colors duration-200 ml-1"
+                      title="Copy credential ID"
+                    >
+                      {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Verify button */}
+                <a
+                  href={awsCcpCert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white text-sm font-semibold transition-all duration-300 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 w-fit"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Verify on AWS CertMetrics
+                </a>
+              </div>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </motion.div>
+  );
+};
+
+/* ─── REGULAR CARD COMPONENT ─── */
+const CertCard = ({ cert }: { cert: typeof categories[0]["certs"][0] }) => {
   const isInProgress = cert.status === "in-progress";
-  const isNew = (cert as any).isNew === true;
 
   return (
     <motion.div
@@ -199,8 +325,7 @@ const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][
       <Card className={cn(
         "group h-full flex flex-col overflow-hidden border-border/40 bg-card/30 backdrop-blur-sm transition-all duration-500 hover:shadow-elegant",
         isInProgress ? "border-dashed border-amber-500/40 bg-amber-500/3" : "hover:border-primary/40",
-        isNew && "ring-2 ring-orange-400/60 shadow-[0_0_24px_rgba(251,146,60,0.18)]",
-        !isNew && cert.featured && "ring-1 ring-primary/25"
+        cert.featured && "ring-1 ring-primary/25"
       )}>
         {/* Image */}
         {cert.imageUrl && !isInProgress && (
@@ -212,7 +337,6 @@ const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               onError={(e) => { e.currentTarget.style.display = "none"; }}
             />
-            {/* Hover overlay */}
             {cert.verifyUrl && cert.verifyUrl !== "#" && (
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-black/50 backdrop-blur-[2px]">
                 <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer"
@@ -222,18 +346,11 @@ const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][
                 </a>
               </div>
             )}
-            {/* Badge area — New overrides Featured */}
-            {isNew ? (
-              <div className="absolute top-3 right-3 z-20">
-                <Badge className="bg-orange-500 text-white border-none text-xs font-bold animate-pulse shadow-lg shadow-orange-500/40">
-                  <Sparkles className="h-3 w-3 mr-1" /> NEW
-                </Badge>
-              </div>
-            ) : cert.featured ? (
+            {cert.featured && (
               <div className="absolute top-3 right-3 z-20">
                 <Badge className="bg-primary/80 text-primary-foreground border-none text-xs">✦ Featured</Badge>
               </div>
-            ) : null}
+            )}
           </div>
         )}
 
@@ -304,6 +421,7 @@ const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][
 const Certificates = () => {
   const [activeTab, setActiveTab] = useState("aws");
   const activeCat = categories.find(c => c.id === activeTab)!;
+  const isAwsTab = activeTab === "aws";
 
   return (
     <section id="certificates" className="py-24 bg-background relative overflow-hidden">
@@ -346,14 +464,15 @@ const Certificates = () => {
                   <span className={cn("ml-1 px-1.5 py-0.5 rounded-full text-xs font-bold",
                     isActive ? "bg-white/20" : "bg-muted/60"
                   )}>
-                    {cat.certs.length}
+                    {/* Count includes the CCP hero for AWS tab */}
+                    {cat.id === "aws" ? cat.certs.length + 1 : cat.certs.length}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Cards Grid */}
+          {/* Cards area */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -361,11 +480,27 @@ const Certificates = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
-              {activeCat.certs.map((cert, i) => (
-                <CertCard key={i} cert={cert} accentActive={activeCat.activeBg} />
-              ))}
+              {/* CCP Hero spotlight — only on AWS tab */}
+              {isAwsTab && <CcpHeroCard />}
+
+              {/* Divider for AWS tab */}
+              {isAwsTab && (
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="flex-1 h-px bg-border/40" />
+                  <span className="text-xs text-muted-foreground font-medium px-3 py-1 rounded-full border border-border/40 bg-card/30">
+                    More AWS Credentials
+                  </span>
+                  <div className="flex-1 h-px bg-border/40" />
+                </div>
+              )}
+
+              {/* Regular grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {activeCat.certs.map((cert, i) => (
+                  <CertCard key={i} cert={cert} />
+                ))}
+              </div>
             </motion.div>
           </AnimatePresence>
 
