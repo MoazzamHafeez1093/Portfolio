@@ -43,7 +43,7 @@ const Hero = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
               </span>
-              Open to Cloud &amp; DevOps Opportunities · Graduating Jun 2026
+              Open to Cloud &amp; DevOps Opportunities · Graduated Jun 2026
             </div>
           </div>
 
@@ -55,13 +55,26 @@ const Hero = () => {
             Cloud Engineer · DevOps · DevSecOps
           </h2>
 
-          {/* AWS highlight */}
-          <div className="flex justify-center mb-5 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+          {/* AWS Certified Cloud Practitioner highlight */}
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-3 mb-5 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
             <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-orange-500/40 bg-orange-500/8 backdrop-blur-sm">
               <AwsIcon className="w-7 h-7" />
               <span className="text-orange-300 font-semibold text-base tracking-wide">AWS-focused</span>
               <span className="text-muted-foreground text-sm">· EKS · Lambda · VPC · IAM · CloudWatch</span>
             </div>
+            <a
+              href="https://cp.certmetrics.com/amazon/en/public/verify/credential"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-orange-400/60 bg-gradient-to-r from-orange-500/15 to-amber-500/10 hover:from-orange-500/25 hover:to-amber-500/20 transition-all duration-300 group"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-400" />
+              </span>
+              <span className="text-orange-300 font-semibold text-sm">AWS Certified Cloud Practitioner</span>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-orange-500/30 text-orange-200 font-bold">NEW</span>
+            </a>
           </div>
 
           <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-2xl mx-auto animate-fade-in-up leading-relaxed" style={{ animationDelay: "0.35s" }}>

@@ -7,7 +7,7 @@ const stats = [
   { value: "AWS", label: "Primary Cloud Platform", highlight: true },
   { value: "600+", label: "Benchmarks Run" },
   { value: "DevSecOps", label: "10-Stage Pipeline" },
-  { value: "Jun 2026", label: "Graduating" },
+  { value: "CCP", label: "AWS Certified · Jul 2026", isCert: true },
 ];
 
 const focusCards = [
@@ -66,10 +66,22 @@ const About = () => (
 
         {/* Stat Strip */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.15 }} className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-          {stats.map((stat, i) => (
-            <div key={i} className={`text-center p-6 rounded-xl border backdrop-blur-sm transition-colors duration-300 ${stat.highlight ? "border-orange-500/40 bg-orange-500/5 hover:border-orange-500/60" : "border-border/50 bg-card/40 hover:border-primary/40"}`}>
+            {stats.map((stat, i) => (
+            <div key={i} className={`text-center p-6 rounded-xl border backdrop-blur-sm transition-colors duration-300 ${
+              stat.highlight
+                ? "border-orange-500/40 bg-orange-500/5 hover:border-orange-500/60"
+                : (stat as any).isCert
+                ? "border-orange-400/40 bg-gradient-to-br from-orange-500/8 to-amber-500/5 hover:border-orange-400/60"
+                : "border-border/50 bg-card/40 hover:border-primary/40"
+            }`}>
               {stat.highlight
                 ? <div className="flex justify-center mb-1"><AwsIcon className="w-8 h-8" /></div>
+                : (stat as any).isCert
+                ? <div className="flex justify-center items-center gap-1.5 mb-1">
+                    <AwsIcon className="w-6 h-6" />
+                    <p className="text-xl font-bold text-orange-400">{stat.value}</p>
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-orange-500/25 text-orange-300 font-bold border border-orange-500/30">NEW</span>
+                  </div>
                 : <p className="text-2xl md:text-3xl font-bold gradient-text mb-1">{stat.value}</p>
               }
               {stat.highlight && <p className="text-sm font-bold text-orange-400">{stat.value}</p>}
@@ -100,8 +112,9 @@ const About = () => (
               <strong className="text-orange-400">39%</strong>.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Currently preparing for <strong className="text-orange-400">AWS Solutions Architect Associate</strong>.
-              Graduating <strong className="text-foreground">June 2026</strong> — actively seeking Cloud/DevOps/DevSecOps roles.
+              Now <strong className="text-orange-400">AWS Certified Cloud Practitioner (CLF-C02)</strong> — earned July 18, 2026.
+              Actively targeting <strong className="text-orange-400">AWS Solutions Architect Associate</strong> next.
+              Graduated <strong className="text-foreground">June 2026</strong> — open to Cloud/DevOps/DevSecOps roles.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a href="https://github.com/MoazzamHafeez1093" target="_blank" rel="noopener noreferrer"

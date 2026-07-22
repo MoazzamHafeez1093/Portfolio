@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Award, Calendar, Clock, CheckCircle2 } from "lucide-react";
+import { ExternalLink, Award, Calendar, Clock, CheckCircle2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { AwsIcon } from "@/components/TechIcons";
@@ -17,6 +17,18 @@ const categories = [
     activeBg: "bg-orange-500/15 border-orange-500/50 text-orange-300",
     inactiveBg: "border-border/40 text-muted-foreground hover:border-orange-500/30",
     certs: [
+      {
+        title: "AWS Certified Cloud Practitioner (CLF-C02)",
+        issuer: "Amazon Web Services",
+        date: "Jul 18, 2026",
+        description: "Industry-recognised AWS certification validating expertise in core cloud concepts, AWS architecture, security, pricing models, and the global AWS service ecosystem. Earned via the official CLF-C02 exam — a benchmark credential for cloud professionals.",
+        skills: ["Cloud Concepts", "AWS Core Services", "Security & Compliance", "Billing & Pricing", "Cloud Architecture", "IAM", "EC2", "S3", "VPC", "CLF-C02"],
+        imageUrl: "/aws-certified-cloud-practitioner.png",
+        verifyUrl: "https://cp.certmetrics.com/amazon/en/public/verify/credential",
+        featured: true,
+        isNew: true,
+        status: "completed",
+      },
       {
         title: "AWS Academy Graduate: Cloud Foundations",
         issuer: "Amazon Web Services · AWS Academy",
@@ -174,6 +186,7 @@ const categories = [
 /* ─── CARD COMPONENT ─── */
 const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][0]; accentActive: string }) => {
   const isInProgress = cert.status === "in-progress";
+  const isNew = (cert as any).isNew === true;
 
   return (
     <motion.div
@@ -186,7 +199,8 @@ const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][
       <Card className={cn(
         "group h-full flex flex-col overflow-hidden border-border/40 bg-card/30 backdrop-blur-sm transition-all duration-500 hover:shadow-elegant",
         isInProgress ? "border-dashed border-amber-500/40 bg-amber-500/3" : "hover:border-primary/40",
-        cert.featured && "ring-1 ring-primary/25"
+        isNew && "ring-2 ring-orange-400/60 shadow-[0_0_24px_rgba(251,146,60,0.18)]",
+        !isNew && cert.featured && "ring-1 ring-primary/25"
       )}>
         {/* Image */}
         {cert.imageUrl && !isInProgress && (
@@ -208,11 +222,18 @@ const CertCard = ({ cert, accentActive }: { cert: typeof categories[0]["certs"][
                 </a>
               </div>
             )}
-            {cert.featured && (
+            {/* Badge area — New overrides Featured */}
+            {isNew ? (
+              <div className="absolute top-3 right-3 z-20">
+                <Badge className="bg-orange-500 text-white border-none text-xs font-bold animate-pulse shadow-lg shadow-orange-500/40">
+                  <Sparkles className="h-3 w-3 mr-1" /> NEW
+                </Badge>
+              </div>
+            ) : cert.featured ? (
               <div className="absolute top-3 right-3 z-20">
                 <Badge className="bg-primary/80 text-primary-foreground border-none text-xs">✦ Featured</Badge>
               </div>
-            )}
+            ) : null}
           </div>
         )}
 
@@ -349,10 +370,15 @@ const Certificates = () => {
           </AnimatePresence>
 
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.4, duration: 0.7 }} className="text-center mt-12">
-            <p className="text-muted-foreground flex items-center justify-center gap-2 text-sm">
-              <Award className="h-4 w-4 text-primary" />
-              Continuously expanding cloud expertise — AWS SAA exam targeted for 2026
-            </p>
+            <div className="inline-flex flex-col sm:flex-row items-center gap-3 px-6 py-3 rounded-xl border border-orange-500/30 bg-orange-500/5 backdrop-blur-sm">
+              <div className="flex items-center gap-2">
+                <AwsIcon className="w-5 h-5" />
+                <span className="text-orange-400 font-semibold text-sm">AWS Certified Cloud Practitioner</span>
+                <Badge className="bg-orange-500/20 text-orange-300 border border-orange-500/40 text-xs">CLF-C02</Badge>
+              </div>
+              <span className="hidden sm:block text-border">·</span>
+              <span className="text-muted-foreground text-sm">Issued Jul 18, 2026 · Next target: SAA-C03</span>
+            </div>
           </motion.div>
         </div>
       </div>

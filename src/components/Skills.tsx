@@ -149,12 +149,16 @@ const Skills = () => (
           })}
         </motion.div>
 
-        {/* AWS SAA in progress */}
+        {/* AWS certifications highlight */}
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.5, duration: 0.8 }} className="text-center mt-12">
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-orange-500/30 bg-orange-500/5 text-sm">
-            <AwsIcon className="w-5 h-5" />
-            <span className="text-orange-400">Currently preparing for:</span>
-            <strong className="text-foreground ml-0.5">AWS Solutions Architect Associate (SAA-C03)</strong>
+          <div className="inline-flex flex-col sm:flex-row items-center gap-3 px-6 py-3 rounded-xl border border-orange-500/30 bg-orange-500/5 backdrop-blur-sm">
+            <div className="flex items-center gap-2">
+              <AwsIcon className="w-5 h-5" />
+              <span className="text-orange-400 font-semibold text-sm">AWS Certified Cloud Practitioner (CLF-C02)</span>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-orange-500/25 text-orange-200 font-bold border border-orange-500/30">Issued Jul 18, 2026</span>
+            </div>
+            <span className="hidden sm:block text-border">·</span>
+            <span className="text-muted-foreground text-sm">Next: <strong className="text-foreground">SAA-C03</strong></span>
           </div>
         </motion.div>
       </div>
