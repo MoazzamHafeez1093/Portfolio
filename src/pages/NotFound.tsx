@@ -1,18 +1,22 @@
+import { useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+
 const NotFound = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+  }, [location.pathname]);
+
   return (
-    <div className="min-h-screen bg-bg text-fg flex items-center justify-center px-6">
-      <div className="max-w-md w-full border border-border bg-surface p-8 rounded-sm">
-        <p className="font-mono text-xs text-muted">404</p>
-        <h1 className="mt-2 text-xl font-semibold text-fg">Page not found</h1>
-        <p className="mt-2 text-sm text-muted">
-          The page you requested does not exist.
-        </p>
-        <a
-          href="/"
-          className="inline-block mt-6 text-sm text-accent hover:underline underline-offset-4"
-        >
-          Return home
-        </a>
+    <div className="flex min-h-screen items-center justify-center bg-background text-foreground px-4">
+      <div className="text-center max-w-md p-8 rounded-2xl border border-border/60 bg-card/50 backdrop-blur-md shadow-elegant">
+        <h1 className="mb-3 text-6xl font-bold gradient-text">404</h1>
+        <p className="mb-6 text-lg text-muted-foreground">Oops! The page you&apos;re looking for doesn&apos;t exist.</p>
+        <Button variant="hero" asChild>
+          <a href="/">Return to Home</a>
+        </Button>
       </div>
     </div>
   );
