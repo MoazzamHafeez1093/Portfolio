@@ -1,160 +1,248 @@
-import { Button } from "@/components/ui/button";
-import { ChevronDown, Github, Linkedin, Briefcase, FileText, ExternalLink } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import { motion } from "framer-motion";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin, ShieldCheck, Server, GitBranch, BarChart3 } from "lucide-react";
+import SpotlightCard from "@/components/SpotlightCard";
 import {
   AwsIcon,
   KubernetesIcon,
   TerraformIcon,
   DockerIcon,
-  JenkinsIcon,
   ArgoCDIcon,
-  PrometheusIcon,
+  GithubActionsIcon,
   AnsibleIcon,
+  PrometheusIcon,
 } from "@/components/TechIcons";
 
-const techPills = [
-  { label: "AWS", Icon: AwsIcon, color: "text-orange-400 border-orange-500/30 bg-orange-500/5" },
-  { label: "Kubernetes", Icon: KubernetesIcon, color: "text-blue-400 border-blue-500/30 bg-blue-500/5" },
-  { label: "Terraform", Icon: TerraformIcon, color: "text-violet-400 border-violet-500/30 bg-violet-500/5" },
-  { label: "Jenkins", Icon: JenkinsIcon, color: "text-red-400 border-red-500/30 bg-red-500/5" },
-  { label: "ArgoCD", Icon: ArgoCDIcon, color: "text-orange-300 border-orange-400/30 bg-orange-400/5" },
-  { label: "Docker", Icon: DockerIcon, color: "text-sky-400 border-sky-500/30 bg-sky-500/5" },
-  { label: "Prometheus", Icon: PrometheusIcon, color: "text-orange-400 border-orange-400/20 bg-orange-400/5" },
-  { label: "Ansible", Icon: AnsibleIcon, color: "text-gray-300 border-gray-500/30 bg-gray-500/5" },
+const coreStack = [
+  { label: "AWS", Icon: AwsIcon },
+  { label: "Kubernetes", Icon: KubernetesIcon },
+  { label: "Terraform", Icon: TerraformIcon },
+  { label: "Ansible", Icon: AnsibleIcon },
+  { label: "ArgoCD", Icon: ArgoCDIcon },
+  { label: "GitHub Actions", Icon: GithubActionsIcon },
+  { label: "Docker", Icon: DockerIcon },
+  { label: "Prometheus", Icon: PrometheusIcon },
+];
+
+const overviewCards = [
+  {
+    href: "#experience",
+    icon: Server,
+    iconColor: "text-emerald-400",
+    label: "CURRENT ROLE",
+    title: "DevOps Engineer · DataInsight",
+    detail: "Production CI/CD, multi-tenant PostgreSQL 18 RLS SaaS, and Cloudflare Workers AI chatbot.",
+    badge: "Active",
+    badgeClass: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+  },
+  {
+    href: "#certificates",
+    icon: ShieldCheck,
+    iconColor: "text-amber-400",
+    label: "CERTIFICATION",
+    title: "AWS Certified Cloud Practitioner",
+    detail: "Verified CLF-C02 credential (Jul 2026). Preparing for Solutions Architect Associate (Jan 2027).",
+    badge: "CLF-C02",
+    badgeClass: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+  },
+  {
+    href: "#projects",
+    icon: GitBranch,
+    iconColor: "text-zinc-200",
+    label: "DELIVERY",
+    title: "GitOps & 10-Stage DevSecOps",
+    detail: "Terraform + Ansible provisioning (<5 min) and ArgoCD zero-downtime deploys (~60s commit-to-live).",
+    badge: "EKS · MicroK8s",
+    badgeClass: "text-zinc-300 bg-white/[0.05] border-white/[0.1]",
+  },
+  {
+    href: "#research",
+    icon: BarChart3,
+    iconColor: "text-amber-300",
+    label: "EMPIRICAL RESEARCH",
+    title: "AWS Lambda INIT Billing Study",
+    detail: "600 reproducible benchmarks quantifying up to a 39% serverless vs container cost shift.",
+    badge: "600 Runs",
+    badgeClass: "text-zinc-300 bg-white/[0.05] border-white/[0.1]",
+  },
 ];
 
 const Hero = () => {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) element.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (selector: string) => {
+    const el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="home" className="min-h-screen relative flex items-center justify-center overflow-hidden pt-20 pb-16">
-      {/* Background */}
-      <div className="absolute inset-0 z-0">
-        <img src={heroBg} alt="Hero Background" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-background/75" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.04)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      </div>
+    <section id="home" className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+      {/* Subtle architectural grid with radial top fade */}
+      <div className="pointer-events-none absolute inset-0 bg-grid-subtle mask-radial-fade" />
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[360px] opacity-25 blur-[120px]"
+        style={{
+          background: "radial-gradient(circle, rgba(245,158,11,0.32) 0%, rgba(9,9,11,0) 70%)",
+        }}
+      />
 
-      <div className="container mx-auto px-4 z-10 text-center">
-        <div className="max-w-5xl mx-auto">
-          {/* Current Role badge */}
-          <div className="flex justify-center mb-7 animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 backdrop-blur-sm text-sm font-medium text-emerald-300">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Intro & CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7"
+          >
+            {/* Status pill */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] text-xs font-mono text-zinc-300 mb-6">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
-              DevOps Engineer @ DataInsight · Islamabad, Pakistan
-            </div>
-          </div>
-
-          <h1 className="text-5xl md:text-7xl font-bold mb-5 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-            Hi, I&apos;m <span className="gradient-text">Moazzam Hafeez</span>
-          </h1>
-
-          <h2 className="text-xl md:text-2xl font-semibold text-muted-foreground mb-5 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-            DevOps Engineer · Cloud Infrastructure · DevSecOps
-          </h2>
-
-          {/* AWS Certified Cloud Practitioner highlight */}
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-3 mb-6 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-            <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-orange-500/40 bg-orange-500/10 backdrop-blur-sm">
-              <AwsIcon className="w-6 h-6" />
-              <span className="text-orange-300 font-semibold text-sm sm:text-base tracking-wide">AWS &amp; Multi-Cloud</span>
-              <span className="text-muted-foreground text-xs sm:text-sm">· EKS · EC2 · Lambda · Terraform · Cloudflare</span>
-            </div>
-            <a
-              href="https://cp.certmetrics.com/amazon/en/public/verify/credential/5000676d61d440e090cd3193c8a2e7d7"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-orange-400/60 bg-gradient-to-r from-orange-500/15 to-amber-500/10 hover:from-orange-500/25 hover:to-amber-500/20 transition-all duration-300 group"
-            >
-              <span className="text-orange-300 font-semibold text-sm">AWS Certified Cloud Practitioner</span>
-              <span className="text-xs px-1.5 py-0.5 rounded bg-orange-500/25 text-orange-200 font-bold">CLF-C02</span>
-              <ExternalLink className="h-3.5 w-3.5 text-orange-300/80 group-hover:translate-x-0.5 transition-transform" />
-            </a>
-          </div>
-
-          <p className="text-base md:text-lg text-muted-foreground mb-9 max-w-2xl mx-auto animate-fade-in-up leading-relaxed" style={{ animationDelay: "0.35s" }}>
-            Managing production deployments, <strong className="text-foreground">GitOps CI/CD pipelines</strong>, multi-tenant SaaS infrastructure,
-            and <strong className="text-orange-400">AWS</strong> cloud architectures — from Terraform &amp; Kubernetes to Cloudflare Workers AI.
-          </p>
-
-          {/* Animated tech pills with brand icons */}
-          <div className="flex flex-wrap justify-center gap-2 mb-9 animate-fade-in-up" style={{ animationDelay: "0.45s" }}>
-            {techPills.map(({ label, Icon, color }, i) => (
-              <span
-                key={label}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border backdrop-blur-sm transition-all duration-300 hover:scale-105 ${color}`}
-                style={{ animationDelay: `${0.5 + i * 0.05}s` }}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {label}
+              <span>DevOps Engineer @ DataInsight</span>
+              <span className="text-zinc-600">|</span>
+              <span className="inline-flex items-center gap-1 text-zinc-400">
+                <MapPin className="h-3 w-3" /> Islamabad
               </span>
-            ))}
-          </div>
+            </div>
 
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.55s" }}>
-            <Button variant="hero" size="lg" className="text-base px-8 gap-2" onClick={() => scrollToSection("projects")}>
-              <Briefcase className="h-4 w-4" />
-              View My Projects
-            </Button>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-lg border border-primary/50 bg-primary/10 hover:bg-primary hover:text-primary-foreground transition-all duration-300 text-base font-medium backdrop-blur-sm"
-            >
-              <FileText className="h-4 w-4" />
-              Download Resume
-            </a>
-            <a
-              href="https://github.com/MoazzamHafeez1093"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-lg border border-border/60 bg-card/30 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 text-base font-medium backdrop-blur-sm"
-            >
-              <Github className="h-4 w-4" />
-              GitHub
-            </a>
-          </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-zinc-50 leading-[1.08]">
+              Muhammad Moazzam Hafeez
+            </h1>
 
-          <div className="flex flex-wrap justify-center gap-4 mt-7 animate-fade-in-up" style={{ animationDelay: "0.65s" }}>
-            <a
-              href="https://www.linkedin.com/in/moazzam-hafeez-aa6a70168/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-card/40 border border-border hover:border-blue-500/60 hover:scale-105 transition-all duration-300 text-sm"
-            >
-              <Linkedin className="h-4 w-4 text-blue-500" />
-              <span className="font-medium">LinkedIn</span>
-            </a>
-            <a
-              href="mailto:moazzaam21@gmail.com"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-card/40 border border-border hover:border-primary/60 hover:scale-105 transition-all duration-300 text-sm"
-            >
-              <span className="font-medium">moazzaam21@gmail.com</span>
-            </a>
-          </div>
+            <p className="mt-4 text-lg sm:text-xl font-medium text-amber-400/95">
+              DevOps &amp; Cloud Engineer · AWS Certified
+            </p>
+
+            <p className="mt-5 text-base text-zinc-400 leading-relaxed max-w-xl">
+              BS Computer Science graduate from FAST-NUCES Islamabad building production AWS infrastructure,
+              automated CI/CD pipelines, multi-tenant PostgreSQL SaaS platforms, and Cloudflare Workers AI systems.
+            </p>
+
+            {/* Primary Action Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => scrollTo("#projects")}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors"
+              >
+                Explore Projects
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/[0.2] text-zinc-100 font-medium text-sm transition-colors"
+              >
+                <FileText className="h-4 w-4 text-amber-400" />
+                Resume PDF
+              </a>
+              <a
+                href="mailto:moazzaam21@gmail.com"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/[0.08] hover:border-white/[0.18] text-zinc-300 hover:text-zinc-100 text-sm transition-colors"
+              >
+                <Mail className="h-4 w-4" />
+                Email
+              </a>
+            </div>
+
+            {/* Direct links row */}
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs font-mono text-zinc-400">
+              <a
+                href="https://github.com/MoazzamHafeez1093"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-zinc-100 transition-colors"
+              >
+                <Github className="h-3.5 w-3.5" />
+                github.com/MoazzamHafeez1093
+              </a>
+              <a
+                href="https://www.linkedin.com/in/moazzam-hafeez-aa6a70168/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-zinc-100 transition-colors"
+              >
+                <Linkedin className="h-3.5 w-3.5" />
+                LinkedIn
+              </a>
+              <a
+                href="https://cp.certmetrics.com/amazon/en/public/verify/credential/5000676d61d440e090cd3193c8a2e7d7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-amber-400/90 hover:text-amber-300 transition-colors"
+              >
+                AWS CLF-C02 Verified
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
+
+            {/* Core Stack Strip */}
+            <div className="mt-10 pt-8 border-t border-white/[0.08]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-3">
+                Core Production Stack
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {coreStack.map(({ label, Icon }) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/[0.08] bg-[#111114] text-xs text-zinc-300"
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Interactive Engineering Overview Panel */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-5"
+          >
+            <div className="space-y-3">
+              {overviewCards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <SpotlightCard
+                    key={card.title}
+                    onClick={() => scrollTo(card.href)}
+                    className="cursor-pointer group"
+                  >
+                    <div className="p-4 sm:p-5">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <div className="flex items-center gap-2">
+                          <Icon className={`h-4 w-4 ${card.iconColor}`} />
+                          <span className="font-mono text-[11px] tracking-wider text-zinc-500">
+                            {card.label}
+                          </span>
+                        </div>
+                        <span
+                          className={`font-mono text-[11px] px-2 py-0.5 rounded border ${card.badgeClass}`}
+                        >
+                          {card.badge}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm font-semibold text-zinc-100 group-hover:text-amber-400 transition-colors">
+                          {card.title}
+                        </h3>
+                        <ArrowUpRight className="h-4 w-4 text-zinc-600 group-hover:text-zinc-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                      </div>
+                      <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                        {card.detail}
+                      </p>
+                    </div>
+                  </SpotlightCard>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </div>
-
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 animate-float">
-        <button
-          type="button"
-          aria-label="Scroll to About section"
-          onClick={() => scrollToSection("about")}
-          className="text-muted-foreground hover:text-primary transition-colors duration-300"
-        >
-          <ChevronDown className="h-8 w-8" />
-        </button>
-      </div>
-
-      <div className="absolute top-20 left-10 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl animate-pulse-glow hidden lg:block" />
-      <div className="absolute bottom-20 right-10 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-pulse-glow hidden lg:block" style={{ animationDelay: "1s" }} />
     </section>
   );
 };

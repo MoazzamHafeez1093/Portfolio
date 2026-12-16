@@ -1,10 +1,6 @@
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Copy, Check } from "lucide-react";
 import { useState } from "react";
+import { Mail, Phone, MapPin, Send, Github, Linkedin, Copy, Check, FileText } from "lucide-react";
+import SpotlightCard from "@/components/SpotlightCard";
 import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
@@ -17,12 +13,8 @@ const Contact = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const { toast } = useToast();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleCopyEmail = () => {
@@ -37,14 +29,11 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
     const subject = encodeURIComponent(formData.subject || `Portfolio inquiry from ${formData.name}`);
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
     );
-
     window.location.href = `mailto:moazzaam21@gmail.com?subject=${subject}&body=${body}`;
-
     toast({
       title: "Opening Email Client",
       description: "Your message is pre-filled for moazzaam21@gmail.com.",
@@ -52,197 +41,186 @@ const Contact = () => {
     setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
-  const socialLinks = [
-    {
-      icon: Github,
-      label: "GitHub",
-      handle: "@MoazzamHafeez1093",
-      href: "https://github.com/MoazzamHafeez1093",
-      color: "hover:text-gray-300",
-    },
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      handle: "Moazzam Hafeez",
-      href: "https://www.linkedin.com/in/moazzam-hafeez-aa6a70168/",
-      color: "hover:text-blue-400",
-    },
-  ];
-
   return (
-    <section id="contact" className="py-20 bg-gradient-to-b from-background to-card">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Let&apos;s Connect</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              DevOps Engineer at DataInsight &amp; AWS Certified Cloud Practitioner.
-              Whether it&apos;s a Cloud/DevOps opportunity, collaboration, or architecture discussion, reach out.
-            </p>
-          </div>
+    <section id="contact" className="py-24 border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="mb-12">
+          <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
+            06 / Contact
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">
+            Get in Touch
+          </h2>
+          <p className="mt-3 text-zinc-400 max-w-2xl">
+            Reach out for Cloud/DevOps roles, infrastructure consulting, or technical collaborations.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Contact Information */}
-            <div className="space-y-4">
-              <h3 className="text-2xl font-semibold mb-4">Get in Touch</h3>
-
-              <Card className="p-4 glow-card">
-                <div className="flex items-center justify-between gap-3">
-                  <a
-                    href="mailto:moazzaam21@gmail.com"
-                    className="flex items-center space-x-4 hover:text-primary transition-colors duration-300 min-w-0"
-                  >
-                    <div className="p-3 bg-primary/10 rounded-lg shrink-0">
-                      <Mail className="h-5 w-5 text-primary" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-medium">Email</p>
-                      <p className="text-sm text-muted-foreground truncate">moazzaam21@gmail.com</p>
-                    </div>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="p-2 rounded-lg border border-border/60 hover:border-primary/50 text-muted-foreground hover:text-primary transition-colors shrink-0"
-                  >
-                    {copiedEmail ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
-                  </button>
-                </div>
-              </Card>
-
-              <Card className="p-4 glow-card">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Direct Channels */}
+          <div className="lg:col-span-5 space-y-4">
+            <SpotlightCard>
+              <div className="p-5 flex items-center justify-between gap-3">
                 <a
-                  href="tel:+923362220642"
-                  className="flex items-center space-x-4 hover:text-primary transition-colors duration-300"
+                  href="mailto:moazzaam21@gmail.com"
+                  className="flex items-center gap-3.5 min-w-0 group"
                 >
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <Phone className="h-5 w-5 text-primary" />
+                  <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] shrink-0">
+                    <Mail className="h-4 w-4 text-amber-400" />
                   </div>
-                  <div>
-                    <p className="font-medium">Phone</p>
-                    <p className="text-sm text-muted-foreground">+92 336 222 0642</p>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Email</p>
+                    <p className="text-sm font-medium text-zinc-200 group-hover:text-amber-400 transition-colors truncate">
+                      moazzaam21@gmail.com
+                    </p>
                   </div>
                 </a>
-              </Card>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="p-2 rounded-md border border-white/[0.08] hover:border-white/[0.2] text-zinc-400 hover:text-zinc-100 transition-colors shrink-0"
+                >
+                  {copiedEmail ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+                </button>
+              </div>
+            </SpotlightCard>
 
-              <Card className="p-4 glow-card">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <MapPin className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Location</p>
-                    <p className="text-sm text-muted-foreground">Islamabad, Pakistan</p>
-                  </div>
+            <SpotlightCard>
+              <a href="tel:+923362220642" className="p-5 flex items-center gap-3.5 group">
+                <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
+                  <Phone className="h-4 w-4 text-amber-400" />
                 </div>
-              </Card>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Phone</p>
+                  <p className="text-sm font-medium text-zinc-200 group-hover:text-amber-400 transition-colors">
+                    +92 336 222 0642
+                  </p>
+                </div>
+              </a>
+            </SpotlightCard>
 
-              {/* Social Links */}
-              <Card className="p-6 glow-card">
-                <h4 className="font-semibold mb-4">Follow Me</h4>
-                <div className="flex flex-col space-y-3">
-                  {socialLinks.map((social, index) => {
-                    const IconComponent = social.icon;
-                    return (
-                      <a
-                        key={index}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`flex items-center gap-3 p-4 rounded-lg bg-card border border-border hover:border-primary hover:scale-[1.02] transition-all duration-300 ${social.color} group`}
-                      >
-                        <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
-                          <IconComponent className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <p className="font-medium">{social.label}</p>
-                          <p className="text-sm text-muted-foreground">{social.handle}</p>
-                        </div>
-                      </a>
-                    );
-                  })}
+            <SpotlightCard>
+              <div className="p-5 flex items-center gap-3.5">
+                <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
+                  <MapPin className="h-4 w-4 text-amber-400" />
                 </div>
-              </Card>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Location</p>
+                  <p className="text-sm font-medium text-zinc-200">Islamabad, Pakistan</p>
+                </div>
+              </div>
+            </SpotlightCard>
+
+            <div className="grid grid-cols-3 gap-3 pt-1">
+              <a
+                href="https://github.com/MoazzamHafeez1093"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-white/[0.08] bg-[#111114] hover:border-white/[0.2] text-zinc-300 hover:text-white transition-colors text-xs font-mono"
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/moazzam-hafeez-aa6a70168/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-white/[0.08] bg-[#111114] hover:border-white/[0.2] text-zinc-300 hover:text-white transition-colors text-xs font-mono"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-white/[0.08] bg-[#111114] hover:border-amber-500/40 text-amber-400 hover:text-amber-300 transition-colors text-xs font-mono"
+              >
+                <FileText className="h-4 w-4" />
+                Resume
+              </a>
             </div>
+          </div>
 
-            {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <Card className="p-8 glow-card">
-                <h3 className="text-2xl font-semibold mb-6">Send Me a Message</h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="name" className="text-sm font-medium">
-                        Name
-                      </Label>
-                      <Input
-                        id="name"
-                        name="name"
-                        type="text"
-                        placeholder="Your full name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="email" className="text-sm font-medium">
-                        Email
-                      </Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="you@example.com"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-
+          {/* Message Form */}
+          <div className="lg:col-span-7">
+            <SpotlightCard className="h-full">
+              <form onSubmit={handleSubmit} className="p-6 sm:p-7 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="subject" className="text-sm font-medium">
-                      Subject
-                    </Label>
-                    <Input
-                      id="subject"
-                      name="subject"
+                    <label htmlFor="name" className="block font-mono text-xs text-zinc-400 mb-1.5">
+                      Name
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
                       type="text"
-                      placeholder="What's this about?"
-                      value={formData.subject}
-                      onChange={handleInputChange}
                       required
-                      className="mt-1"
+                      placeholder="Your name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-white/[0.08] focus:border-amber-500/60 focus:outline-none text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors"
                     />
                   </div>
-
                   <div>
-                    <Label htmlFor="message" className="text-sm font-medium">
-                      Message
-                    </Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      placeholder="Tell me about your project, role, or cloud architecture challenge..."
-                      value={formData.message}
-                      onChange={handleInputChange}
+                    <label htmlFor="email" className="block font-mono text-xs text-zinc-400 mb-1.5">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
                       required
-                      rows={6}
-                      className="mt-1 resize-none"
+                      placeholder="you@example.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-white/[0.08] focus:border-amber-500/60 focus:outline-none text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors"
                     />
                   </div>
+                </div>
 
-                  <Button type="submit" variant="hero" size="lg" className="w-full">
-                    <Send className="mr-2 h-5 w-5" />
-                    Send Message
-                  </Button>
-                </form>
-              </Card>
-            </div>
+                <div>
+                  <label htmlFor="subject" className="block font-mono text-xs text-zinc-400 mb-1.5">
+                    Subject
+                  </label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    required
+                    placeholder="Cloud/DevOps role, project, or question"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-white/[0.08] focus:border-amber-500/60 focus:outline-none text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block font-mono text-xs text-zinc-400 mb-1.5">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    required
+                    placeholder="Tell me about what you're building or hiring for..."
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-white/[0.08] focus:border-amber-500/60 focus:outline-none text-sm text-zinc-100 placeholder:text-zinc-600 resize-none transition-colors"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors"
+                >
+                  <Send className="h-4 w-4" />
+                  Send Message
+                </button>
+              </form>
+            </SpotlightCard>
           </div>
         </div>
       </div>

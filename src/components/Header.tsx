@@ -1,14 +1,11 @@
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import { Github, Linkedin, FileText, Menu, X } from "lucide-react";
 
 const navItems = [
-  { href: "#home", id: "home", label: "Home" },
-  { href: "#about", id: "about", label: "About" },
   { href: "#experience", id: "experience", label: "Experience" },
   { href: "#projects", id: "projects", label: "Projects" },
   { href: "#research", id: "research", label: "Research" },
-  { href: "#skills", id: "skills", label: "Skills" },
+  { href: "#skills", id: "skills", label: "Stack" },
   { href: "#certificates", id: "certificates", label: "Certifications" },
   { href: "#contact", id: "contact", label: "Contact" },
 ];
@@ -16,20 +13,20 @@ const navItems = [
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
+      setScrolled(window.scrollY > 24);
       const scrollPos = window.scrollY + 140;
-      for (let i = navItems.length - 1; i >= 0; i--) {
-        const el = document.getElementById(navItems[i].id);
+      let current = "";
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(navItems[i].id);
-          break;
+          current = item.id;
         }
       }
+      setActiveSection(current);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
@@ -37,149 +34,141 @@ const Header = () => {
   }, []);
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
       setIsOpen(false);
     }
   };
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-background/85 backdrop-blur-md shadow-lg border-b border-border/40"
-          : "bg-transparent"
+          ? "bg-[#09090B]/85 backdrop-blur-md border-b border-white/[0.08]"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
-      <nav className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <button
-            type="button"
-            className="text-lg font-bold gradient-text cursor-pointer"
-            onClick={() => scrollToSection("#home")}
+      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        {/* Brand */}
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="flex items-center gap-2 text-sm font-semibold tracking-tight text-zinc-100 hover:text-white transition-colors"
+        >
+          <span className="h-2 w-2 rounded-full bg-amber-400" />
+          <span>moazzam.dev</span>
+        </button>
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex items-center gap-1">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.href)}
+                className={`px-3 py-1.5 rounded-md text-sm transition-colors ${
+                  isActive
+                    ? "text-zinc-100 bg-white/[0.07]"
+                    : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right Actions */}
+        <div className="hidden md:flex items-center gap-2">
+          <a
+            href="https://github.com/MoazzamHafeez1093"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="p-2 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] transition-colors"
           >
-            Moazzam<span className="text-muted-foreground font-normal">.dev</span>
-          </button>
+            <Github className="h-4 w-4" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/moazzam-hafeez-aa6a70168/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="p-2 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] transition-colors"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white text-xs font-semibold transition-colors"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Resume
+          </a>
+        </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-5">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.href}
-                  type="button"
-                  onClick={() => scrollToSection(item.href)}
-                  className={`text-sm transition-colors duration-300 font-medium relative py-1 ${
-                    isActive
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-primary"
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-secondary rounded-full" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          aria-label="Toggle menu"
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden p-2 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]"
+        >
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
 
-          {/* Action & Social Links */}
-          <div className="hidden md:flex items-center space-x-2">
+      {/* Mobile Drawer */}
+      {isOpen && (
+        <div className="md:hidden bg-[#09090B]/95 backdrop-blur-md border-b border-white/[0.08] px-6 py-4 space-y-1">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToSection(item.href)}
+              className={`block w-full text-left px-3 py-2 rounded-md text-sm ${
+                activeSection === item.id
+                  ? "text-zinc-100 bg-white/[0.07]"
+                  : "text-zinc-400 hover:text-zinc-100"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+          <div className="pt-3 mt-3 border-t border-white/[0.08] flex items-center gap-3">
             <a
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 text-sm font-medium"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-zinc-100 text-zinc-950 text-xs font-semibold"
             >
-              <FileText className="h-4 w-4" />
-              <span>Resume</span>
+              <FileText className="h-3.5 w-3.5" />
+              Resume PDF
             </a>
             <a
               href="https://github.com/MoazzamHafeez1093"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="flex items-center gap-1.5 p-2 rounded-lg hover:bg-primary/10 hover:scale-105 transition-all duration-300 group"
+              className="p-2 rounded-md border border-white/[0.08] text-zinc-300"
             >
-              <Github className="h-4 w-4 text-primary group-hover:text-primary/80" />
+              <Github className="h-4 w-4" />
             </a>
             <a
               href="https://www.linkedin.com/in/moazzam-hafeez-aa6a70168/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex items-center gap-1.5 p-2 rounded-lg hover:bg-blue-500/10 hover:scale-105 transition-all duration-300 group"
+              className="p-2 rounded-md border border-white/[0.08] text-zinc-300"
             >
-              <Linkedin className="h-4 w-4 text-blue-500 group-hover:text-blue-400" />
+              <Linkedin className="h-4 w-4" />
             </a>
           </div>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            aria-label="Toggle menu"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
         </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="lg:hidden mt-4 pb-4 border-t border-border bg-background/95 backdrop-blur-md rounded-b-xl px-2">
-            <div className="flex flex-col space-y-2 mt-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.href}
-                  type="button"
-                  onClick={() => scrollToSection(item.href)}
-                  className={`text-left text-sm px-3 py-2 rounded-lg transition-colors duration-300 font-medium ${
-                    activeSection === item.id
-                      ? "text-primary bg-primary/10"
-                      : "text-muted-foreground hover:text-primary hover:bg-muted/40"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-              <div className="flex flex-wrap gap-2 pt-3 border-t border-border/50">
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary/15 border border-primary/40 text-primary text-sm font-medium"
-                >
-                  <FileText className="h-4 w-4" />
-                  <span>Resume PDF</span>
-                </a>
-                <a
-                  href="https://github.com/MoazzamHafeez1093"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg hover:bg-primary/10 border border-border/50 text-sm font-medium"
-                >
-                  <Github className="h-4 w-4 text-primary" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/moazzam-hafeez-aa6a70168/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg hover:bg-blue-500/10 border border-border/50 text-sm font-medium"
-                >
-                  <Linkedin className="h-4 w-4 text-blue-500" />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </nav>
+      )}
     </header>
   );
 };
